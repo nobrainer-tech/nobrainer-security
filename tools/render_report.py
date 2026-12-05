@@ -893,6 +893,8 @@ def build_fix_prompt(report):
     data = [f"Report: {report['title']}", f"Review date: {review['date']}; reviewer: {review['reviewer']}"]
     where = [part for part in (target["location"], target["ref"]) if part]
     data.append(f"Target: {target['label']} ({target['kind']})" + (f"; {', '.join(where)}" if where else "") + (f"; {target['ref_note']}" if target.get("ref_note") else ""))
+    if target.get("digest"):  # without a ref the digest is the only way to check the snapshot has not changed
+        data.append(f"Target digest: {target['digest']}")
     data.append(f"Local modifications included in the review: {target['local_modifications']}")
     data.append(f"Flow used for the review: {flow['source']}" + (f" at {flow['ref']}" if flow["ref"] else "; revision not recorded"))
     data.append(f"Review result: {report['status']}; authority mode: {report['mode']}")
