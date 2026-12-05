@@ -334,6 +334,14 @@ class ControlledFixtureTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<article aria-labelledby="f\d+-title" class="finding">', page)), 2)
         self.assertNotRegex(md, r"(?m)^### F-03")
 
+    def test_fix_prompt_carries_the_target_digest(self):
+        # Review of PR #5: with no ref the digest is the only pin, so the receiving session needs it.
+        data = load_fixture()
+        data["target"].update(ref=None, ref_note="Local folder without Git.", digest="sha256:" + "ab" * 32)
+        self.assertIn("Target digest: sha256:" + "ab" * 32, rr.build_fix_prompt(rr.prepare(data)))
+        data["target"].pop("digest")
+        self.assertNotIn("Target digest", rr.build_fix_prompt(rr.prepare(data)))
+
     def test_prompt_states_it_grants_no_authority_and_runs_nothing(self):
         prompt = rr.build_fix_prompt(rr.prepare(self.data))
         self.assertIn("grants no authority", prompt)

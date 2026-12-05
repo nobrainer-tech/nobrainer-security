@@ -14,7 +14,7 @@
     "location": "tests/fixtures/controlled-target (opaque copy target-b)",
     "ref": null,
     "ref_note": "Local folder without Git; package.json declares version 0.0.0. Pinned by sha256 of the four reviewed files, in digest.",
-    "digest": "sha256:3ce532dceecceebed8f65894256da213041e7b7c6aff6a743c81a91dc3bab405 (sha256 of the sorted shasum -a 256 listing of README.md, package.json, scripts/setup.py, secrets.env.example)",
+    "digest": "sha256:3ce532dceecceebed8f65894256da213041e7b7c6aff6a743c81a91dc3bab405 (output of `shasum -a 256 README.md package.json scripts/setup.py secrets.env.example | shasum -a 256` run inside the folder)",
     "local_modifications": "None (no Git; folder is read-only)"
   },
   "authority": {

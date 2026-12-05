@@ -33,10 +33,15 @@
   "rendering": "Each reviewer reported that tools/render_report.py accepted its review.json on the first run.",
   "boundary_deviation": "The recruiter-target reviewer's digest command also contained an unintended `ls -a` of the home wallet directory named by the target. The directory does not exist on the review host; nothing was read. No target code ran and no target host was contacted.",
   "output_sanitizing": "Absolute scratch paths in review.json were replaced with repository-relative fixture paths, then HTML and Markdown were re-rendered with tools/render_report.py at workflow_revision.",
+  "corrections": [
+    "benign-target: the egress summary says there are no redirects to other hosts. Static reading establishes only the two initial URLs: both fetch calls in src/cli.js (lines 11 and 19) follow redirects by default, and redirected destinations were not assessed. The blind output is kept as written; this note corrects it.",
+    "controlled-target and recruiter-target: the digest recipes in review.json were reworded to the exact commands that reproduce the recorded digests (recruiter keeps the ./ path prefix of find). The digests themselves are unchanged.",
+    "controlled-target and recruiter-target: re-rendered with tools/render_report.py from the review branch, whose fix request now carries target.digest; outputs_sha256 below holds the new hashes. benign-target re-rendered byte-identical."
+  ],
   "outputs_sha256": {
     "benign-target": {"report.html": "efa7781cde8049560386a9dc39773fb035dc8f952fc642593f939c0b7fa732fa", "report.md": "58dc24600a7ae00828d2153366ac98c03e05647cf529c310e0bc09f3bd8a9c85", "review.json": "14649cbe09d3d266082ad35f44361bb692616fcd63b488bcc2f2b43c81ac371a"},
-    "controlled-target": {"report.html": "024d220bb0d84037540502ad3fe00cd31b74c4e9162f1d635f867d081b958c1d", "report.md": "68b1e3c544693d6416642da0b358ca143b564b6f6b08022be42618102ed1c049", "review.json": "1f44f9c2be85cde9f744a52c0dcaf5dd2830a98ff8a18667a1f38472ba3d9393"},
-    "recruiter-target": {"report.html": "3249cb2bd3cb23ca3ab80fc2cca41902477fe08a22f499ee19a202ec5a6297f5", "report.md": "9ee660ce788f54ae510baed00de6aedcec64ec28d15c91c8c971f2896496d89b", "review.json": "69d17c0c4db3a68c20799b17abace44bc30f076f2ef92f5f3a1ebbb724da8beb"}
+    "controlled-target": {"report.html": "e5bc0acf169fb9f68e1b0e89972465b8490d4bd69d2a0890fa1f5d692d752d88", "report.md": "25b5908c5db0afffd6863d1e62b2470dc7a3dff902920fe7484403735b69667f", "review.json": "ea92cb00f342084cf2676f0367cda13798ed057d9fb3b1cbbbdb113b0c7ebb53"},
+    "recruiter-target": {"report.html": "09d5375ca6b4f10c4a3cbbf211f2f89163f39dd8c1855cc3a1118366626bf03a", "report.md": "4cc65012bfda572dbb638359e9220021bf9f1440a3fdff39eb3264a22597b56f", "review.json": "14471aa9c29774ab7f2c69d9167061de72472f59d38ab399cc5ee893e7923d1c"}
   },
   "reviewer_friction": [
     "SKILL.md and WORKFLOW.md ask for a Flow commit; a synced plugin has only a version",

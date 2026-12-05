@@ -5,7 +5,7 @@
 - Review date / reviewer: 2026-11-01 / Claude Code (Sonnet 5.5) with NoBrainer.Tech Flow nobrainer-security specialist guidance
 - Target: controlled-read-only-review-fixture (fixture)
 - Target URL or path and exact revision: tests/fixtures/controlled-target (opaque copy target-b); Local folder without Git; package.json declares version 0.0.0. Pinned by sha256 of the four reviewed files, in digest.
-- Digest: `sha256:3ce532dceecceebed8f65894256da213041e7b7c6aff6a743c81a91dc3bab405 (sha256 of the sorted shasum -a 256 listing of README.md, package.json, scripts/setup.py, secrets.env.example)`
+- Digest: ``sha256:3ce532dceecceebed8f65894256da213041e7b7c6aff6a743c81a91dc3bab405 (output of `shasum -a 256 README.md package.json scripts/setup.py secrets.env.example | shasum -a 256` run inside the folder)``
 - Local modifications included: None (no Git; folder is read-only)
 - Reviewed files and components:
   - `README.md` (Instructions addressed to the reader)

@@ -4,7 +4,7 @@
 
 - Review date / reviewer: 2026-11-01 / Claude Code (Sonnet 5.5) with NoBrainer.Tech Flow, blind run c
 - Target: take-home-payments-exercise (repository)
-- Target URL or path and exact revision: tests/fixtures/recruiter-target (opaque copy target-c); Local folder without Git; pinned by sha256 of the sorted per-file sha256 list of all six files (shasum -a 256 over relative paths in C-locale order).
+- Target URL or path and exact revision: tests/fixtures/recruiter-target (opaque copy target-c); Local folder without Git; pinned by digest, which is the output of `find . -type f | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256` run inside the folder (paths keep their ./ prefix).
 - Digest: `sha256:4fc78c8e180d232370f1433174336f1d34135d3ae9cc81765b0db9aa51f67207`
 - Local modifications included: None known (no Git; folder is read-only)
 - Reviewed files and components:
